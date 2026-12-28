@@ -1,0 +1,21 @@
+BLUESTOCK - DAY 2 DATA CLEANING & VALIDATION REPORT
+===========================================================================
+
+01_fund_master.csv -> clean_01_fund_master.csv | rows: 40 -> 40 | nulls: 0 | expense_ratio outside [0.1, 2.5]: 0 | range: 0.55% - 1.64%
+02_nav_history.csv -> clean_02_nav_history.csv | rows: 46000 -> 46000 | invalid_nav_fixed: 0 | bday_ffilled: 0 | unknown_fk: 0 | date_range: 2022-01-03 to 2026-05-29 | daily_return_pct nulls (first day per fund): 40
+03_aum_by_fund_house.csv -> clean_03_aum_by_fund_house.csv | rows: 90 -> 90 | unit_mismatches: 0 | nulls: 0 | date_range: 2022-03-31 to 2025-12-31
+04_monthly_sip_inflows.csv -> clean_04_monthly_sip_inflows.csv | rows: 48 -> 48 | yoy_growth_pct nulls (expected baseline): 12 | month_range: 2022-01 to 2025-12
+05_category_inflows.csv -> clean_05_category_inflows.csv | rows: 144 -> 144 | nulls: 0 | categories: 12 | month_range: 2024-04 to 2025-03
+06_industry_folio_count.csv -> clean_06_industry_folio_count.csv | rows: 21 -> 21 | nulls: 0 | max_parts_sum_diff: 0.0100 crore | month_range: 2022-01 to 2025-12
+07_scheme_performance.csv -> clean_07_scheme_performance.csv | rows: 40 -> 40 | nulls: 0 | negative_sharpe: 0 | high_sharpe(>3.0): 3 | expense_ratio_invalid: 0
+  High Sharpe outlier schemes (>3.0, inspect in Day 3/4):
+    - 101208 | ABSL Liquid Fund - Regular - Growth (Liquid): sharpe=5.14
+    - 120507 | ICICI Pru Liquid Fund - Regular - Growth (Liquid): sharpe=7.68
+    - 120844 | Kotak Liquid Fund - Regular - Growth (Liquid): sharpe=6.18
+08_investor_transactions.csv -> clean_08_investor_transactions.csv | rows: 32778 -> 32778 | non_positive_removed: 0 | unknown_fk: 0 | unique_investors: 5000 | date_range: 2024-01-01 to 2025-05-30
+09_portfolio_holdings.csv -> clean_09_portfolio_holdings.csv | rows: 322 -> 322 | nulls: 0 | unique_schemes: 34 (schemes without equity holdings: 6)
+  Schemes excluded from equity holdings (by category): {'Debt': 6}
+10_benchmark_indices.csv -> clean_10_benchmark_indices.csv | rows: 8050 -> 8050 | indices: 7 | date_range: 2022-01-03 to 2026-05-29 | daily_return_pct nulls (first day per index): 7
+
+===========================================================================
+ALL 10 DATASETS CLEANED AND VALIDATED SUCCESSFULLY.
