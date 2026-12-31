@@ -1,3 +1,10 @@
+"""Day 1: Explore fund master metadata and validate AMFI code coverage.
+
+Checks unique fund houses, categories, sub-categories, and risk grades in
+``01_fund_master.csv``, confirms every AMFI code exists in
+``02_nav_history.csv``, and appends results to
+``reports/day1_data_quality_summary.txt``.
+"""
 
 import pandas as pd
 from pathlib import Path

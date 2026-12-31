@@ -1,3 +1,9 @@
+"""Day 1: Ingest and inspect all 10 raw mutual fund CSV datasets.
+
+Loads each CSV from ``data/raw/``, prints shape/dtypes/head/missing/duplicate
+checks, and writes a preliminary summary to
+``reports/day1_data_quality_summary.txt``.
+"""
 
 from pathlib import Path
 import pandas as pd

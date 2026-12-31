@@ -1,3 +1,12 @@
+"""Day 1: Fetch live historical NAV data from the public mfapi.in REST API.
+
+Downloads JSON NAV history for the 6 schemes specified in the capstone brief
+and stores each response as a raw CSV inside ``data/raw/``.
+
+Note: 5 of the 6 AMFI codes listed in the capstone PDF resolve to different
+live schemes on mfapi.in; these files are retained separately in ``data/raw/``
+and excluded from ``data/db/bluestock_mf.db``.
+"""
 
 import requests
 import pandas as pd
